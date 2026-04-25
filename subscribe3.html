@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe - The Roaming Diary</title>
+    <link rel="stylesheet" href="styles.css" />
+
+</head>
+<body class="subscribe3-page">
+    <header>
+    <img src="images/theRoamingDiary_Logo.png" alt="The Roaming Diary logo" />
+    <h1>THE ROAMING DIARY</h1>
+  </header>
+
+  <nav>
+    <a href="home4.html">Home</a>
+    <a href="about3.html">About</a>
+    <a href="trips2.html">Trips</a>
+    <a href="TravelTips3.html">Travel Tips</a>
+    <a href="travelresources2.html">Travel Resources</a>
+    <a href="login.html">Login</a>
+    <a href="FAQ.html">FAQ</a>
+    <a href="contact3.html">Contact</a>
+  </nav>
+
+  <hr>
+
+  <p>Please subscribe to get more personalised information</p>
+
+    
+    <form id="subscribeForm" action="#" method="post">
+        <label for="firstName">First Name:</label>
+        <input id="firstName" type="text" name="firstName" required ><br><br >
+
+        <label for="lastName">Last Name:</label>
+        <input id="lastName" type="text" name="lastName" required ><br ><br >
+
+        <label for="email">Email:</label>
+        <input id="email" type="email" name="email" pattern="^[^@]+@[^@]+\.[^@]+$" title="Please enter proper email with @ and . symbols" required ><br ><br >
+
+        <label for="phone">Phone:</label>
+        <input id="phone" type="tel" name="phone" maxlength="10" minlength="10" pattern="[0-9]{10}" title="Please enter a 10 digit numeric value only" required ><br ><br >
+
+        <label for="username">Username:</label>
+        <input id="username" type="text" name="username" required pattern="^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,14}$" title="Username should contain an uppercase letter, a lowercase letter, and a number." ><br ><br >
+
+        <label for="password">Password:</label>
+        <input id="password" type="password" name="password" minlength="8" maxlength="14"  required  pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,14}$" title="Password must be 8-14 characters long and include uppercase, lowercase, a number, and a special character."><br ><br >
+
+        <label for="confirm">Confirm Password:</label>
+        <input id="confirm" type="password" name="confirm"required ><br ><br >
+ 
+      <button type="submit">
+        Subscribe
+      </button>
+    </form>
+    <script>
+      function validatePasswords() {
+        const password = document.getElementById("password").value;
+        const confirm = document.getElementById("confirm").value;
+      
+        if (password !== confirm) {
+          alert("Passwords do not match. Please try again.");
+          return false;
+        }
+        return true;
+      }
+
+      document.getElementById("subscribeForm").addEventListener("submit", function (e) {
+        if (!validatePasswords()) {
+          e.preventDefault();
+          return;
+        }
+        e.preventDefault();
+        alert("Subscription submitted (static demo). Connect a backend to save users.");
+      });
+
+    </script>
+    
+    <p style="text-align: center">
+      Already subscribed? <a href="login.html">Login here</a>
+    </p>
+
+   
+</body>
+</html>
+<!-- 
+^(?=.*[a-z])       → at least one lowercase letter
+(?=.*[A-Z])        → at least one uppercase letter
+(?=.*\d)           → at least one digit (0–9)
+(?=.*[\W_])        → at least one special character (non-word character like !, @, #, etc.)
+.{8,14}            → total length must be between 8 and 14 characters
+$                  → end of string
+
+🔐 [\W_] includes special characters like !@#$%^&*() and underscore _.
+
+
+ -->

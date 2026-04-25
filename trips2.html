@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trips - The Roaming Diary</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="trips2-page">
+  <header>
+    <img src="images/theRoamingDiary_Logo.png" alt="The Roaming Diary logo">
+    <h1>THE ROAMING DIARY</h1>
+  </header>
+
+  <nav>
+    <a href="home4.html">Home</a>
+    <a href="about3.html">About Me</a>
+    <a href="TravelTips3.html">Travel Tips</a>
+    <a href="travelresources2.html">Travel Resources</a>
+    <a href="subscribe3.html">Subscribe</a>
+    <a href="FAQ.html">FAQ</a>
+    <a href="contact3.html">Contact Me</a>
+  </nav>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      id="tripSearch"
+      placeholder="Search by country, city, or itinerary..."
+      aria-label="Search trips"
+    >
+  </div>
+  <p id="no-results">No trips matched your search.</p>
+
+  <div id="countries-container"></div>
+
+  <div id="tripModal" class="trip-modal" aria-hidden="true">
+    <div class="trip-modal-content" role="dialog" aria-modal="true" aria-labelledby="modalCountryTitle">
+      <button id="closeModalBtn" class="modal-close-btn" type="button" aria-label="Close trip details">×</button>
+      <img id="modalImage" src="" alt="" />
+      <h2 id="modalCountryTitle"></h2>
+      <p id="modalDescription"></p>
+
+      <div class="trip-meta">
+        <p><strong>Best Time:</strong> <span id="modalBestTime"></span></p>
+        <p><strong>Budget:</strong> <span id="modalBudget"></span></p>
+      </div>
+
+      <strong>Highlights:</strong>
+      <ul id="modalHighlights"></ul>
+
+      <strong>Recommended Itinerary:</strong>
+      <ul id="modalItinerary"></ul>
+    </div>
+  </div>
+
+  <script>
+    const travelData = [
+      {
+        country: "Japan",
+        image: "images/j.jpg",
+        description: "Japan seamlessly blends ancient traditions with ultra-modern living. From peaceful temples to neon-lit cities, it’s a journey through time.",
+        bestTime: "March to May, October to November",
+        budget: "Medium to High",
+        highlights: ["Cherry blossoms", "Temples and shrines", "Street food in Osaka"],
+        itinerary: [
+          "Day 1–2: Tokyo – Shibuya, Asakusa, teamLabs",
+          "Day 3–4: Kyoto – Fushimi Inari, Gion, Bamboo Forest",
+          "Day 5: Nara – Todai-ji, Deer Park",
+          "Day 6–7: Osaka – Dotonbori, Universal Studios"
+        ]
+      },
+      {
+        country: "France",
+        image: "images/france.jpg",
+        description: "France is elegance, history, and flavor all in one. Paris dazzles, while the countryside soothes with charm and wine.",
+        bestTime: "April to June, September to October",
+        budget: "Medium to High",
+        highlights: ["Eiffel Tower views", "French Riviera", "World-class museums"],
+        itinerary: [
+          "Day 1–2: Paris – Eiffel Tower, Louvre, Montmartre",
+          "Day 3: Versailles Palace",
+          "Day 4–5: Provence – Lavender fields, Aix-en-Provence",
+          "Day 6–7: Nice & French Riviera"
+        ]
+      },
+      {
+        country: "Italy",
+        image: "images/italy.jpg",
+        description: "Italy is a romantic canvas of art, architecture, and delicious cuisine. Every corner tells a story from ancient times.",
+        bestTime: "April to June, September to October",
+        budget: "Medium",
+        highlights: ["Historic ruins in Rome", "Art in Florence", "Canals of Venice"],
+        itinerary: [
+          "Day 1–2: Rome – Colosseum, Vatican City",
+          "Day 3: Florence – Uffizi, Duomo",
+          "Day 4–5: Venice – Gondola ride, Piazza San Marco",
+          "Day 6–7: Amalfi Coast – Positano, Capri"
+        ]
+      },
+      {
+        country: "India",
+        image: "images/india.jpg",
+        description: "A land of spiritual depth and cultural diversity, India offers unforgettable experiences for every traveler.",
+        bestTime: "October to March",
+        budget: "Low to Medium",
+        highlights: ["Taj Mahal", "Palaces of Jaipur", "Ganga Aarti in Varanasi"],
+        itinerary: [
+          "Day 1–2: Delhi – Qutub Minar, Chandni Chowk",
+          "Day 3: Agra – Taj Mahal, Agra Fort",
+          "Day 4–5: Jaipur – Hawa Mahal, Amber Fort",
+          "Day 6–7: Varanasi – Ganga Aarti, Boat ride"
+        ]
+      },
+      {
+        country: "Australia",
+        image: "images/australia.png",
+        description: "Australia is a dream for adventurers and beach lovers. Wildlife, reefs, deserts, and cities – it's all here.",
+        bestTime: "September to November, March to May",
+        budget: "High",
+        highlights: ["Great Barrier Reef", "Sydney Harbour", "Great Ocean Road"],
+        itinerary: [
+          "Day 1–2: Sydney – Opera House, Bondi Beach",
+          "Day 3: Blue Mountains – Scenic World",
+          "Day 4–5: Cairns – Great Barrier Reef",
+          "Day 6–7: Melbourne – Street Art, Great Ocean Road"
+        ]
+      }
+    ];
+
+    const container = document.getElementById('countries-container');
+    const searchInput = document.getElementById('tripSearch');
+    const noResults = document.getElementById('no-results');
+    const tripModal = document.getElementById('tripModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalImage = document.getElementById('modalImage');
+    const modalCountryTitle = document.getElementById('modalCountryTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalBestTime = document.getElementById('modalBestTime');
+    const modalBudget = document.getElementById('modalBudget');
+    const modalHighlights = document.getElementById('modalHighlights');
+    const modalItinerary = document.getElementById('modalItinerary');
+
+    function openTripModal(place) {
+      modalImage.src = place.image;
+      modalImage.alt = place.country;
+      modalCountryTitle.textContent = place.country;
+      modalDescription.textContent = place.description;
+      modalBestTime.textContent = place.bestTime || "Best season depends on your preferences";
+      modalBudget.textContent = place.budget || "Varies by travel style";
+
+      modalHighlights.innerHTML = (place.highlights || []).map(item => `<li>${item}</li>`).join('');
+      modalItinerary.innerHTML = place.itinerary.map(day => `<li>${day}</li>`).join('');
+
+      tripModal.classList.add('open');
+      tripModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTripModal() {
+      tripModal.classList.remove('open');
+      tripModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function renderTrips(trips) {
+      container.innerHTML = '';
+
+      if (trips.length === 0) {
+        noResults.style.display = 'block';
+        return;
+      }
+
+      noResults.style.display = 'none';
+
+      trips.forEach(place => {
+        const section = document.createElement('div');
+        section.classList.add('country-section');
+
+        section.innerHTML = `
+          <img src="${place.image}" alt="${place.country}">
+          <div class="country-content">
+            <h2>${place.country}</h2>
+            <p>${place.description}</p>
+            <strong>Recommended Itinerary:</strong>
+            <ul>
+              ${place.itinerary.map(day => `<li>${day}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+
+        const detailsButton = document.createElement('button');
+        detailsButton.type = 'button';
+        detailsButton.className = 'details-btn';
+        detailsButton.textContent = 'View Details';
+        detailsButton.addEventListener('click', function () {
+          openTripModal(place);
+        });
+
+        section.querySelector('.country-content').appendChild(detailsButton);
+        container.appendChild(section);
+      });
+    }
+
+    searchInput.addEventListener('input', function () {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filteredTrips = travelData.filter(place => {
+        const textToSearch = [
+          place.country,
+          place.description,
+          ...place.itinerary
+        ].join(' ').toLowerCase();
+
+        return textToSearch.includes(query);
+      });
+
+      renderTrips(filteredTrips);
+    });
+
+    closeModalBtn.addEventListener('click', closeTripModal);
+    tripModal.addEventListener('click', function (e) {
+      if (e.target === tripModal) {
+        closeTripModal();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && tripModal.classList.contains('open')) {
+        closeTripModal();
+      }
+    });
+
+    renderTrips(travelData);
+  </script>
+</body>
+</html>

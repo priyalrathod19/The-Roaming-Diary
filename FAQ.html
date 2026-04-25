@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - The Roaming Diary</title>
+    <link rel="stylesheet" href="styles.css" />
+
+</head>
+<body class="faq-page">
+    <header>
+        <img src="images/theRoamingDiary_Logo.png" alt="The Roaming Diary logo">
+        <h1>THE ROAMING DIARY</h1>
+    </header>
+
+    <nav>
+        <a href="home4.html">Home</a>
+        <a href="about3.html">About Me</a>
+        <a href="trips2.html">Trips</a>
+        <a href="TravelTips3.html">Travel Tips</a>
+        <a href="travelresources2.html">Travel Resources</a>
+        <a href="subscribe3.html">Subscribe</a>
+        <a href="contact3.html">Contact Me</a>
+    </nav>
+
+    <section id="faq-section">
+    <h2 style="text-align:center; margin-top: 30px;">Frequently Asked Questions</h2>
+    <div id="faq-container" style="max-width: 800px; margin: 20px auto;"></div>
+    </section>
+
+    <script>
+    // FAQ data array
+    const faqData = [
+    {
+        question: "What kind of destinations does Priyal cover?",
+        answer: "Priyal shares experiences from both national and international trips, including hidden gems and popular spots."
+    },
+    {
+        question: "How can I get travel tips?",
+        answer: "Click on the 'Travel Tips' link in the navigation bar for advice on packing, safety, budgeting, and more."
+    },
+    {
+        question: "Can I suggest places to visit?",
+        answer: "Yes! You can use the 'Contact Me' section to send your suggestions or questions."
+    },
+    {
+        question: "Does Priyal travel solo or with a group?",
+        answer: "Priyal often travels solo but also joins small groups for certain experiences. She shares tips for both solo and group travel."
+    },
+    {
+        question: "What camera or gear does Priyal use for photography?",
+        answer: "Priyal uses a mix of a DSLR and mobile photography, depending on the location. Gear details are often shared in travel tips and blogs."
+    },
+    {
+        question: "How often is the blog updated?",
+        answer: "The blog is updated regularly with new travel stories, tips, and resource guides—usually once or twice a week."
+    },
+    {
+        question: "Are the itineraries customizable?",
+        answer: "Yes! The blog shares sample itineraries which can be adjusted based on your travel style and budget."
+    },
+    {
+        question: "How do I subscribe for updates?",
+        answer: "Click on the 'Subscribe' link in the menu to receive newsletters and updates directly in your inbox."
+    },
+    {
+        question: "Can I collaborate or write a guest post?",
+        answer: "Absolutely! Use the 'Contact Me' page to reach out about collaborations or guest post opportunities."
+    },
+    {
+        question: "Does Priyal recommend travel insurance?",
+        answer: "Yes, travel insurance is always recommended. Priyal includes helpful resources for travel safety and preparation."
+    }
+];
+
+    
+
+    const container = document.getElementById("faq-container");
+
+    faqData.forEach((faq, index) => {
+        const faqItem = document.createElement("div");
+        faqItem.style.borderBottom = "1px solid #ccc";
+        faqItem.style.padding = "10px 0";
+
+        const question = document.createElement("h3");
+        question.textContent = faq.question;
+        question.style.cursor = "pointer";
+        question.style.color = "#2c3e50";
+        question.style.margin = "0";
+
+        const answer = document.createElement("p");
+        answer.textContent = faq.answer;
+        answer.style.display = "none";
+        answer.style.color = "#555";
+        answer.style.marginTop = "8px";
+
+        // Toggle visibility
+        question.addEventListener("click", () => {
+            answer.style.display = (answer.style.display === "none") ? "block" : "none";
+        });
+
+        faqItem.appendChild(question);
+        faqItem.appendChild(answer);
+        container.appendChild(faqItem);
+    });
+</script>
+
+
+    
+</body>
+
+</html>

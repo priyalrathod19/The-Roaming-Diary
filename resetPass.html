@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reset Password - The Roaming Diary</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="resetpass-page">
+  <header>
+    <img src="images/theRoamingDiary_Logo.png" alt="The Roaming Diary logo" />
+    <h1>THE ROAMING DIARY</h1>
+  </header>
+
+  <nav>
+    <a href="home4.html">Home</a>
+    <a href="about3.html">About Me</a>
+    <a href="trips2.html">Trips</a>
+    <a href="TravelTips3.html">Travel Tips</a>
+    <a href="travelresources2.html">Travel Resources</a>
+    <a href="subscribe3.html">Subscribe</a>
+    <a href="FAQ.html">FAQ</a>
+    <a href="contact3.html">Contact Me</a>
+  </nav>
+
+  <h2>Reset Your Password</h2>
+
+  <div class="container">
+    <form id="resetForm">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" required placeholder="Enter your email" />
+
+      <label for="newPassword">New Password</label>
+      <input type="password" id="newPassword" required placeholder="New password" minlength="8" maxlength="14" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,14}$" title="Password must be 8-14 characters long and include uppercase, lowercase, a number, and a special character."> 
+      <span class="toggle-password" onclick="togglePassword('newPassword')">Show</span>
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" required placeholder="Confirm password" />
+      <span class="toggle-password" onclick="togglePassword('confirmPassword')">Show</span>
+
+      <div id="errorMsg" class="error"></div>
+
+      <button type="submit">Reset Password</button>
+
+      <div class="message" id="successMessage"></div>
+    </form>
+  </div>
+
+  <script>
+    function togglePassword(id) {
+      const input = document.getElementById(id);
+      const type = input.getAttribute("type") === "password" ? "text" : "password";
+      input.setAttribute("type", type);
+    }
+
+    document.getElementById("resetForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const newPassword = document.getElementById("newPassword").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const errorMsg = document.getElementById("errorMsg");
+      const successMsg = document.getElementById("successMessage");
+
+      errorMsg.textContent = "";
+      successMsg.textContent = "";
+
+      if (!email.includes("@") || !email.includes(".")) {
+        errorMsg.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      if (newPassword.length < 8) {
+        errorMsg.textContent = "Password must be at least 8 characters.";
+        return;
+      }
+
+      if (newPassword !== confirmPassword) {
+        errorMsg.textContent = "Passwords do not match.";
+        return;
+      }
+
+      successMsg.textContent = "Your password has been successfully reset!";
+      document.getElementById("resetForm").reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home - The Roaming Diary</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="home4-page">
+  <header>
+    <img src="images/theRoamingDiary_Logo.png" alt="The Roaming Diary logo" />
+    <h1>THE ROAMING DIARY</h1>
+  </header>
+
+  <nav>
+    <a href="about3.html">About Me</a>
+    <a href="trips2.html">Trips</a>
+    <a href="TravelTips3.html">Travel Tips</a>
+    <a href="travelresources2.html">Travel Resources</a>
+    <a href="subscribe3.html">Subscribe</a>
+    <a href="FAQ.html">FAQ</a>
+    <a href="contact3.html">Contact Me</a>
+  </nav>
+
+  <section class="home-hero">
+    <div class="hero-content">
+      <h2>Stories, itineraries, and practical travel tips from around the world</h2>
+      <p>
+        Welcome to The Roaming Diary. Explore curated trips, get destination inspiration,
+        and plan your next memorable journey with confidence.
+      </p>
+      <div class="hero-actions">
+        <a class="hero-btn primary" href="trips2.html">Explore Trips</a>
+        <a class="hero-btn secondary" href="TravelTips3.html">Read Travel Tips</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-highlights">
+    <h2>Why Travelers Love This Blog</h2>
+    <div class="highlight-grid">
+      <article class="highlight-card">
+        <h3>Ready-to-Use Itineraries</h3>
+        <p>Day-wise plans that help you travel smarter and see more in less time.</p>
+      </article>
+      <article class="highlight-card">
+        <h3>Real Practical Advice</h3>
+        <p>Tips for budget, packing, local transport, and safety from real travel experience.</p>
+      </article>
+      <article class="highlight-card">
+        <h3>Curated Resources</h3>
+        <p>Trusted booking tools and planning links all in one place for convenience.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="home-section-title">
+    <h2>Featured Trips</h2>
+    <p>Browse a few favorites, then open the Trips page for complete details.</p>
+  </section>
+
+  <div class="trip-gallery">
+    <!-- Trip 1 -->
+    <div class="trip-card">
+      <div class="slider">
+        <img src="images/beach.jpg" class="active" alt="Beach 1">
+        <img src="images/beach2.jpg" alt="Beach 2">
+        <img src="images/beach3.jpg" alt="Beach 3">
+        <button class="slider-button prev" onclick="changeSlide(this, -1)">❮</button>
+        <button class="slider-button next" onclick="changeSlide(this, 1)">❯</button>
+      </div>
+      <div class="trip-caption">
+        <p>Relaxing days on the golden beaches</p>
+        <a href="trips2.html">View More</a>
+      </div>
+    </div>
+
+    <!-- Trip 2 -->
+    <div class="trip-card">
+      <div class="slider">
+        <img src="images/mountain.jpg" class="active" alt="Mountain 1">
+        <img src="images/mountain2.jpg" alt="Mountain 2">
+        <img src="images/mountain3.jpg" alt="Mountain 3">
+        <button class="slider-button prev" onclick="changeSlide(this, -1)">❮</button>
+        <button class="slider-button next" onclick="changeSlide(this, 1)">❯</button>
+      </div>
+      <div class="trip-caption">
+        <p>Beautiful Europe</p>
+        <a href="trips2.html">View More</a>
+      </div>
+    </div>
+
+    <!-- Trip 3 -->
+    <div class="trip-card">
+      <div class="slider">
+        <img src="images/city.jpg" class="active" alt="City 1">
+        <img src="images/city2.jpg" alt="City 2">
+        <img src="images/city3.jpg" alt="City 3">
+        <button class="slider-button prev" onclick="changeSlide(this, -1)">❮</button>
+        <button class="slider-button next" onclick="changeSlide(this, 1)">❯</button>
+      </div>
+      <div class="trip-caption">
+        <p>Exploring the streets and food of Asia</p>
+        <a href="trips2.html">View More</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="home-cta">
+    <h2>Get New Travel Ideas First</h2>
+    <p>Join the newsletter for destination guides, itinerary updates, and travel resources.</p>
+    <a class="hero-btn primary" href="subscribe3.html">Subscribe Now</a>
+  </section>
+
+  <script>
+    function changeSlide(button, direction) {
+      const slider = button.parentElement;
+      const images = slider.querySelectorAll('img');
+      let currentIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
+      images[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + direction + images.length) % images.length;
+      images[currentIndex].classList.add('active');
+    }
+  </script>
+</body>
+</html>
